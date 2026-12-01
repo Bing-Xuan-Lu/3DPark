@@ -1,0 +1,13 @@
+docs/
+reference/
+
+_work/
+
+blender/*.blend
+blender/*.blend1
+blender/tex_src/
+blender/sprite_tmp/
+*.log
+
+node_modules/
+__pycache__/

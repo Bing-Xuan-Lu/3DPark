@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D公園長椅</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="birds"></canvas>
+<div id="ui">
+  <button id="tgNight" class="pill" type="button" role="switch" aria-checked="false" aria-label="夜晚模式"><span class="lbl">白天</span><span class="track"><i></i></span></button>
+  <div id="seg" class="pill" role="radiogroup" aria-label="天氣">
+    <button type="button" role="radio" aria-checked="false" data-w="sunny">晴天</button>
+    <button type="button" role="radio" aria-checked="true" data-w="overcast">陰天</button>
+    <button type="button" role="radio" aria-checked="false" data-w="rainy">雨天</button>
+  </div>
+  <button id="tgCfg" class="pill" type="button" aria-expanded="false" aria-controls="cfg">轉頭</button>
+  <div id="cfg">
+    <div class="box pill">
+      <label for="cfgRange">轉頭範圍</label><input id="cfgRange" type="range" min="5" max="28" step="1" value="15"><output id="cfgRangeV">±15°</output>
+      <label for="cfgSpeed">旋轉速度</label><input id="cfgSpeed" type="range" min="4" max="30" step="1" value="12"><output id="cfgSpeedV">12°/秒</output>
+    </div>
+  </div>
+</div>
+<div id="hint">左右移動滑鼠（手機用手指拖曳）可以轉頭看看</div>
+<div id="loading"><div>場景載入中</div><div id="bar"><i></i></div><div id="pct">0%</div></div>
+<script src="js/main.js"></script>
+</body>
+</html>
