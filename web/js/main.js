@@ -601,10 +601,11 @@
     }, { passive: true });
     addEventListener("touchend", () => { drag = null; });
     addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") target = Math.max(-lim(), target - 0.1);
-      if (e.key === "ArrowRight") target = Math.min(lim(), target + 0.1);
+      if (e.key === "ArrowLeft") { target = Math.max(-lim(), target - 0.1); moved(); }
+      if (e.key === "ArrowRight") { target = Math.min(lim(), target + 0.1); moved(); }
     });
 
+    const dp = new Float32Array(16), rp = new Float32Array(16);
     let last = performance.now();
     const t0 = last;
     function frame(now) {
@@ -629,7 +630,6 @@
       const sum = slots[0].w + slots[1].w + slots[2].w || 1;
 
       stepDucks(dt, t);
-      const dp = new Float32Array(16), rp = new Float32Array(16);
       ducks.forEach((d, i) => {
         const fr = d.dab > 0 ? 3 : (Math.sin(t * 5 + i) > 0 ? 2 : 1);
         dp.set([d.x, d.y, 0, d.dir * fr], i * 4);
